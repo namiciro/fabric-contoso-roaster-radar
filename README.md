@@ -2,7 +2,7 @@
 
 「Microsoft Fabric 記事投稿コンテスト 2026」応募記事のコード一式です。
 
-- 記事：<!-- TODO：Zenn の記事の URL -->
+- 記事：https://zenn.dev/namiciro/articles/2e485a9fcfafb1
 - データ：コンテストで配布されたダミーデータ（Contoso Coffee、架空の会社）。**このリポジトリにはデータを含めていません。** コンテストのページから入手してください。
 
 ## 何をしたか
