@@ -1,0 +1,11 @@
+// Activator のアラート用：しきい値を最初に超えた1行だけを返す
+// （ALERT の行をすべて返すと、行の数だけ通知が出てしまうため）
+// 使い方：このクエリを実行 →「Add alert」→ 頻度 5分・結果が返ったときに通知
+// 確認が終わったら Activator のルールを停止すること
+sensor_stream
+| where equipment_id == "RST-02" and status == "RUN"
+| extend src = todatetime(source_timestamp)
+| summarize avg_temp = round(avg(temperature_c), 1), run_minutes = count() by equipment_id, hour = bin(src, 1h)
+| where run_minutes >= 50 and avg_temp > 220.03
+| top 1 by hour asc
+| project equipment_id, first_alert_hour = hour, avg_temp

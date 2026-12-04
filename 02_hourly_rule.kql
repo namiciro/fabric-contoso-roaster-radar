@@ -1,0 +1,12 @@
+// 1時間平均で判定する（しきい値 220.03℃ は sql/07_rule_hourly_3sigma.sql で求めた値）
+// 結果：7/7 はすべて OK、7/8 の7時台から ALERT
+sensor_stream
+| where equipment_id == "RST-02" and status == "RUN"
+| extend src = todatetime(source_timestamp)
+| summarize avg_temp = avg(temperature_c), run_minutes = count() by hour = bin(src, 1h)
+| where run_minutes >= 50
+| extend alert = iff(avg_temp > 220.03, "ALERT", "OK")
+| order by hour asc
+
+// グラフで見る場合は、最後の2行を消して次の1行にする
+// | render timechart
