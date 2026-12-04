@@ -1,0 +1,6 @@
+// イベントストリームから届いたセンサー値の件数と期間を確かめる
+// --retime で送ると timestamp は送信時刻になるため、元の時刻は source_timestamp を使う
+sensor_stream
+| summarize cnt = count(),
+            first_ts = min(todatetime(source_timestamp)),
+            last_ts = max(todatetime(source_timestamp))
