@@ -5,7 +5,7 @@
 | 記事 | 使うファイル |
 |---|---|
 | ① [警報も検査も鳴らなかった焙煎トラブルを、Microsoft Fabric で13日早く見つける](https://zenn.dev/namiciro/articles/2e485a9fcfafb1) | `00_explore_radar.ipynb`、`01_`〜`08_` の `.sql`、`.kql` |
-| ② アイスコーヒーがホットに勝つのは最高気温何℃から？ 全国16店舗×気象庁データを Microsoft Fabric で調べた<!-- TODO：記事の URL --> | `ice_weather.ipynb`、`ice_01_`・`ice_02_` の `.sql` |
+| ② [アイスコーヒーがホットに勝つのは最高気温何℃から？ 全国16店舗×気象庁データを Microsoft Fabric で調べた](https://zenn.dev/namiciro/articles/bbb3c585e61e8b) | `ice_weather.ipynb`、`ice_01_`・`ice_02_` の `.sql` |
 
 - データ：コンテストで配布されたダミーデータ（Contoso Coffee、架空の会社）。**このリポジトリにはデータを含めていません。** コンテストのページから入手してください。
 - ② の気象データ：気象庁ホームページ「過去の気象データ・ダウンロード」のデータを加工して作成。CSV は各自でダウンロードしてください（手順は下記）。
